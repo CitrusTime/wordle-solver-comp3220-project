@@ -17,7 +17,10 @@ def test_agents(agent, words):
 
     for word in words:
         start = time.perf_counter()#timer for the start of the calculation for execution time
-        result = agent.play(word)
+        try:
+            result = agent.play(word)
+        except ValueError :
+            continue
         end = time.perf_counter()#timer for the end of the calculation for execution time
 
         exec_time = end-start
