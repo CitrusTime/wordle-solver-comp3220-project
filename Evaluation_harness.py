@@ -81,6 +81,7 @@ if __name__ == "__main__":#Sample test
 
     frequency_results = test_agents(frequency_agent, words)
     random_results = test_agents(random_agent, words)
+    print("Beginning Evaluation of Agents")
 
-    print("Frequency Agent:", frequency_results)
-    print("Random Agent:", random_results)
+    print("Frequency Agent: ", frequency_results)
+    print("Random Agent: ", random_results)
