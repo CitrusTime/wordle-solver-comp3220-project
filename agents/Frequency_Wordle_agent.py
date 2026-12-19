@@ -26,7 +26,7 @@ def Word_heuristic_score(words):
 
 def select_word(words):#chooses word based on how frequent its letters are
     if not words:
-        return None
+        raise ValueError("No candidates remaining")
     Word_scores = Word_heuristic_score(words)
     return max(Word_scores, key=Word_scores.get)
 
