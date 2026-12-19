@@ -10,20 +10,36 @@ from agents.random_agent import RandomAgent
 from word_loader import load_words
 
 def test_agents(agent, words):
+
+    """
+     Four evaluation metrics were used, 
+     
+     Firstly success rate which is the percentage of games where the agent successfully found the word
+     
+     Secondly is the average guesses which is the average number of guesses it took each agent to find the word in a successful attempt across the games played
+     
+     Thirdly is the average execution time, which is the average time (in seconds) it took each agent to complete their games
+     
+     Lastly is the average elimination efficiency, which is the average percentage of elimination of words each agent did per guess
+     when cutting down the list of potential candidates. This was calculated for each game and then averaged across all the games played.
+     Guesses where only one candidate remains are excluded.
+     
+    """
     games_won = 0
     games_played = 0
     guesses = []
     execution_times = []
     elimination_rates =[]
 
-    for word in words:
-        start = time.perf_counter()#timer for the start of the calculation for execution time
+    for word in words:#goes through the list of words, where word is the secret answer
         try:
+            start = time.perf_counter()#timer for the start of the calculation for execution time
             result = agent.play(word)
+            end = time.perf_counter()#timer for the end of the calculation for execution time
+
         except ValueError as e :
             print(f"Encountered an Error. Word {word} was skipped: {e}")
             continue
-        end = time.perf_counter()#timer for the end of the calculation for execution time
 
         exec_time = end-start
         execution_times.append(exec_time)
@@ -32,10 +48,10 @@ def test_agents(agent, words):
         if result["solved"]:
             games_won += 1
             guesses.append(result["guesses"]) #appends the number of guesses the agent took to reach the corrrect one, hence only appended for successful attempts
-        candidate_counts = [len(agent.answers)] + result["candidate_counts"]#stores a list of the candidate counts per game, with the initial count then after the subsequent ones after each guess
+        candidate_counts = [len(agent.answers)] + result["candidate_counts"]#stores a list containing firstly the initial number of potential word candidates then the subsequent number of candidates ones after each guess
         elim_efficiency_per_game = []
 
-        for i in range(len(candidate_counts) - 1):#goes through each the candidate count list to calculate efficiency
+        for i in range(len(candidate_counts) - 1):#goes through each of the candidate count list to calculate efficiency
             if candidate_counts[i] > 1: # overlooks guesses where only one candidate remains
                 efficiency = Candidate_elimination_efficiency(candidate_counts[i], candidate_counts[i + 1])
                 elim_efficiency_per_game.append(efficiency)
@@ -43,9 +59,9 @@ def test_agents(agent, words):
         if len(elim_efficiency_per_game) > 0:#checks to see if at least one elimination has occurred
             elimination_rates.append(calculate_average(elim_efficiency_per_game))
 
-    return {"success_rate": success_rate(games_won, games_played),"average_guesses": calculate_average(guesses), #returns a dictionary of statistics 
-            "average_execution_time": calculate_average(execution_times),
-        "average_elimination_efficiency": calculate_average(elimination_rates)
+    return {"Success Rate": success_rate(games_won, games_played),"Average Guesses": calculate_average(guesses), #returns a dictionary of statistics 
+            "Average Execution Time": calculate_average(execution_times),
+        "Average Elimination Efficiency": calculate_average(elimination_rates)
     }
 
 def success_rate(games_won,games_played):#success rate formmula
@@ -57,7 +73,7 @@ def success_rate(games_won,games_played):#success rate formmula
 
 
 
-def Candidate_elimination_efficiency(before_elim,after_elim): #calculates efficieency
+def Candidate_elimination_efficiency(before_elim,after_elim): #calculates efficiency based on how many candidates were eliminated
     try:
         efficiency = ( (before_elim-after_elim)/ before_elim)*100
     except ZeroDivisionError:
@@ -78,10 +94,11 @@ if __name__ == "__main__":#Sample test
     words = load_words(length)
     frequency_agent = Frequency_Agent(words,words,length)
     random_agent= RandomAgent(words,words,length)
-
+    
+    print("Beginning Evaluation of Agents")
     frequency_results = test_agents(frequency_agent, words)
     random_results = test_agents(random_agent, words)
-    print("Beginning Evaluation of Agents")
+
 
     print("Frequency Agent: ", frequency_results)
     print("Random Agent: ", random_results)
