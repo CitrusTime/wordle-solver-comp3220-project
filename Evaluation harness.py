@@ -2,11 +2,12 @@
 #Course ID#: 620173043
 #Final Group Project
 
-#import different agents
 
 import time
-from Frequency_Wordle_agent import Frequency_Agent #other agents
-
+from agents.Frequency_Wordle_agent import Frequency_Agent
+from agents.random_agent import RandomAgent
+#from agents.Entropy
+from word_loader import load_words
 
 def test_agents(agent, words):
     games_won = 0
@@ -19,7 +20,8 @@ def test_agents(agent, words):
         start = time.perf_counter()#timer for the start of the calculation for execution time
         try:
             result = agent.play(word)
-        except ValueError :
+        except ValueError as e :
+            print(f"Encountered an Error. Word {word} was skipped: {e}")
             continue
         end = time.perf_counter()#timer for the end of the calculation for execution time
 
@@ -70,3 +72,15 @@ def calculate_average(values):#template formula for calculating averages
         avg = 0
 
     return avg
+
+if __name__ == "__main__":#Sample test
+    length= 5
+    words = load_words(length)
+    frequency_agent = Frequency_Agent(words,words,length)
+    random_agent= RandomAgent(words,words,length)
+
+    frequency_results = test_agents(frequency_agent, words)
+    random_results = test_agents(random_agent, words)
+
+    print("Frequency Agent:", frequency_results)
+    print("Random Agent:", random_results)
