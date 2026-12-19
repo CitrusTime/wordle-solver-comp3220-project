@@ -59,9 +59,9 @@ def test_agents(agent, words):
         if len(elim_efficiency_per_game) > 0:#checks to see if at least one elimination has occurred
             elimination_rates.append(calculate_average(elim_efficiency_per_game))
 
-    return {"Success Rate": success_rate(games_won, games_played),"Average Guesses": calculate_average(guesses), #returns a dictionary of statistics 
-            "Average Execution Time": calculate_average(execution_times),
-        "Average Elimination Efficiency": calculate_average(elimination_rates)
+    return {"Success Rate(%)": round(success_rate(games_won, games_played),4),"Average Number of Guesses": round(calculate_average(guesses),4), #returns a dictionary of statistics 
+            "Average Execution Time(s)": round(calculate_average(execution_times),4),
+        "Average Elimination Efficiency(%)": round(calculate_average(elimination_rates),8)
     }
 
 def success_rate(games_won,games_played):#success rate formmula
