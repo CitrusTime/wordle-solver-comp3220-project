@@ -3,7 +3,6 @@
 #Final Group Project
 
 from agent_template import WordleAgent
-#dictionary
 def get_letter_frequency(words):
     frequency_of_letter = {}
     for word in words:#creates a dictionary where the key is the lettter and the value is the frequency of the letter in the words list
