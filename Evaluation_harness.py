@@ -57,7 +57,7 @@ def test_agents(agent, words):
                 efficiency = Candidate_elimination_efficiency(candidate_counts[i], candidate_counts[i + 1])
                 elim_efficiency_per_game.append(efficiency)
 
-        if len(elim_efficiency_per_game) > 0:#checks to see if at least one elimination has occurred
+        if len(elim_efficiency_per_game) > 0:#checks to see if at least one elimination efficiency calculation was performed
             elimination_rates.append(calculate_average(elim_efficiency_per_game))
 
     return {"Success Rate(%)": round(success_rate(games_won, games_played),4),"Average Number of Guesses": round(calculate_average(guesses),4), #returns a dictionary of statistics 
@@ -92,28 +92,47 @@ def calculate_average(values):#template formula for calculating averages
 def export_stat_results(results_list):
     csv_filename = "WordleResults.csv"
 
-    fieldnames = ["Agent", "Success Rate(%)", "Average Number of Guesses","Average Execution Time(s)","Average Elimination Efficiency(%)"]
+    field_names = ["Agent", "Word Length","Success Rate(%)", "Average Number of Guesses","Average Execution Time(s)","Average Elimination Efficiency(%)"]
 
     with open(csv_filename, mode='w', newline='') as file:
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer = csv.DictWriter(file, fieldnames=field_names)
         writer.writeheader() 
         writer.writerows(results_list)  
     print(f"Evaluation results exported to {csv_filename}")
-if __name__ == "__main__":#Sample test
-    length= 5
-    words = load_words(length)
-    frequency_agent = Frequency_Agent(words,words,length)
-    random_agent= RandomAgent(words,words,length)
-
-    
-    print("Beginning Evaluation of Agents")
-    frequency_results = test_agents(frequency_agent, words)
-    random_results = test_agents(random_agent, words)
-    frequency_results["Agent"] = "Frequency"
-    random_results["Agent"] = "Random"
-    results_list = [frequency_results,random_results]
 
 
-    print("Frequency Agent: ", frequency_results)
-    print("Random Agent: ", random_results)
+
+
+
+if __name__ == "__main__":
+    results_list = []
+
+    for length in range(5, 11):#loops from 5 - 10 word lengths 
+        words = load_words(length)
+
+        frequency_agent = Frequency_Agent(words, words, length)
+        random_agent = RandomAgent(words, words, length)
+        #entropy_agent = EntropyAgent()
+        print(f"Beginning Evaluation of Agents for {length}-letter words")#prints evaluation
+
+        frequency_results = test_agents(frequency_agent, words)
+        random_results = test_agents(random_agent, words)
+ 
+        frequency_results["Agent"] = "Frequency" #adds key pair value for Agent and the type
+        random_results["Agent"] = "Random"
+        #entropy_results["Agent"] = "Entropy"
+
+        frequency_results["Word Length"] = length #adds key pair value for the length of word tested
+        random_results["Word Length"] = length
+        #entropy_results["Word Length"] = length
+
+        results_list.append(frequency_results)
+        results_list.append(random_results)
+        #results_list.append(entropy_results)
+
+        print("Frequency Agent: ", frequency_results)
+        print("Random Agent: ", random_results)
+        #print("Entropy Agent: ",entropy_results)
+
     export_stat_results(results_list)
+
