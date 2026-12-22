@@ -1,7 +1,14 @@
 from abc import ABC, abstractmethod
 from collections import Counter
+from collections.abc import Iterable
+from typing import TypedDict
 
-def get_feedback(guess, secret):
+class PlayResult(TypedDict):
+    solved: bool
+    guesses: int
+    candidate_counts: list[int]
+
+def get_feedback(guess: str, secret: str) -> str:
     n = len(guess)
     result = ["B"] * n
     remaining = Counter()
@@ -16,11 +23,18 @@ def get_feedback(guess, secret):
             remaining[guess[i]] -= 1
     return "".join(result)
 
-def filter_candidates(candidates, guess, feedback):
+
+def filter_candidates(candidates: Iterable[str], guess: str, feedback: str) -> list[str]:
     return [w for w in candidates if get_feedback(guess, w) == feedback]
 
+
 class WordleAgent(ABC):
-    def __init__(self, valid_words, answers, length):
+    def __init__(
+        self,
+        valid_words: set[str],
+        answers: list[str],
+        length: int
+    ):
         self.valid_words = set(valid_words)
         self.answers = list(answers)
         self.length = length
@@ -32,10 +46,14 @@ class WordleAgent(ABC):
         self.candidate_counts = []
 
     @abstractmethod
-    def choose_guess(self, candidates, history):
+    def choose_guess(
+        self,
+        candidates: Iterable[str],
+        history: list[tuple[str, str]]
+    ) -> str:
         pass
 
-    def validate(self, guess):
+    def validate(self, guess: str) -> str | None:
         guess = guess.strip().lower()
         if not guess:
             return "Empty input"
@@ -49,12 +67,12 @@ class WordleAgent(ABC):
             return "Already guessed"
         return None
     
-    def update(self, guess, feedback):
+    def update(self, guess: str, feedback: str):
         self.history.append((guess, feedback))
         self.candidates = filter_candidates(self.candidates, guess, feedback)
         self.candidate_counts.append(len(self.candidates))
 
-    def play(self, secret, max_guesses=6):
+    def play(self, secret: str, max_guesses=6) -> PlayResult:
         self.reset()
         for turn in range(1, max_guesses + 1):
             guess = self.choose_guess(self.candidates, self.history)
