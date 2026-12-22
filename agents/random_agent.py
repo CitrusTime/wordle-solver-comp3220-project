@@ -12,6 +12,7 @@ class RandomAgent(WordleAgent):
 
         if not candidates:
             raise ValueError("No candidates remaining")
-
-        return self.rng.choice(candidates)
+        
+        # Sorting guarantees identical ordering across different Python runs
+        return self.rng.choice(sorted(candidates))
     
