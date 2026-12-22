@@ -48,6 +48,32 @@ class TestRandomAgent(unittest.TestCase):
         self.assertTrue(result["solved"])
         self.assertLessEqual(result["guesses"], 6)
 
+    def test_seed_reproducibility(self):
+        agent1 = RandomAgent(self.words, self.words, 5, seed=42)
+        agent2 = RandomAgent(self.words, self.words, 5, seed=42)
+
+        guesses1 = [
+            agent1.choose_guess(self.words, [])
+            for _ in range(10)
+        ]
+
+        guesses2 = [
+            agent2.choose_guess(self.words, [])
+            for _ in range(10)
+        ]
+
+        self.assertEqual(guesses1, guesses2)
+
+    def test_seeded_game_reproducibility(self):
+        agent1 = RandomAgent(self.words, self.words, 5, seed=42)
+        agent2 = RandomAgent(self.words, self.words, 5, seed=42)
+
+        result1 = agent1.play("crate")
+        result2 = agent2.play("crate")
+
+        self.assertEqual(result1, result2)
+        self.assertEqual(agent1.history, agent2.history)
+
 
 if __name__ == "__main__":
     unittest.main()

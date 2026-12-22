@@ -230,5 +230,4 @@ __pycache__/
 .venv/
 venv/
 
-# VS Code settings
-.vscode/
+WordleResults.csv

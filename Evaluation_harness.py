@@ -8,7 +8,7 @@ import csv
 from agents.Frequency_Wordle_agent import Frequency_Agent
 from agents.random_agent import RandomAgent
 #from agents.Entropy
-from word_loader import load_words
+from word_loader import load_words,load_answers
 
 def test_agents(agent, words):
 
@@ -109,14 +109,15 @@ if __name__ == "__main__":
 
     for length in range(5, 11):#loops from 5 - 10 word lengths 
         words = load_words(length)
+        answers = load_answers(length)
 
         frequency_agent = Frequency_Agent(words, words, length)
-        random_agent = RandomAgent(words, words, length)
+        random_agent = RandomAgent(words, words, length, seed=34)
         #entropy_agent = EntropyAgent()
         print(f"Beginning Evaluation of Agents for {length}-letter words")#prints evaluation
 
-        frequency_results = test_agents(frequency_agent, words)
-        random_results = test_agents(random_agent, words)
+        frequency_results = test_agents(frequency_agent, answers)
+        random_results = test_agents(random_agent, answers)
  
         frequency_results["Agent"] = "Frequency" #adds key pair value for Agent and the type
         random_results["Agent"] = "Random"
