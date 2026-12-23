@@ -117,7 +117,7 @@ if __name__ == "__main__":
         frequency_agent = FrequencyAgent(words, words, length) # Initialises an instance of the agent class where all valid guess words are the same as its initial pool of candidate words
         random_agent = RandomAgent(words, words, length,seed=67)
         entropy_agent = EntropyAgent(words,words,length)
-        print(f"Beginning Evaluation of Agents for {length}-letter words")#prints evaluation
+        print(f"Beginning evaluation of agents for {length}-letter words.")#prints notification of the commencing of evaluation
 
         frequency_results = test_agents(frequency_agent, answers) #tests each agent by playing a game for every possible secret word
         random_results = test_agents(random_agent, answers)
