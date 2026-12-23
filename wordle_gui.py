@@ -505,7 +505,13 @@ class WordleAPI:
             length = 5
 
         seed: SeedState | None = None
-        if seed_from_current and self.game.secret and self.game.length == length:
+        if seed_from_current:
+            if self.game.status != 'playing' and self.game.secret is None:
+                raise ValueError('Seeding needs a game that is still in progress.')
+
+            if self.game.length != length:
+                raise ValueError('Word length must match the current game to seed from it.')
+            
             seed = {
                 'guesses': list(self.game.guesses),
                 'secret_word': self.game.secret
