@@ -8,6 +8,7 @@ The project compares three intelligent solving strategies in a word-guessing env
 - **Random Agent (Baseline)**: picks any remaining candidate (seed 67 in the evaluation)
 - **Letter Frequency Agent:** scores each candidate by how common its distinct letters are among the remaining candidates, and picks the highest.
 - **Entropy Agent:** computes each valid word's expected information, H(G) = −Σ p(x) log₂ p(x), over the feedback patterns x. It estimates word likelihood with a character trigram model and picks the guess with the fewest expected turns.
+
 The objective is to investigate the effectiveness and computational efficiency of each strategy across word lengths of 5–10 letters.
 
 ## Problem Definition
