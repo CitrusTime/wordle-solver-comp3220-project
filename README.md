@@ -43,6 +43,7 @@ Other commands:
 
 ## Project Structure
 
+```text
 wordle-solver-comp3220-project/
 ├── agents/
 │   ├── entropy_agent.py       # Entropy Agent
@@ -62,13 +63,15 @@ wordle-solver-comp3220-project/
 │   ├── index.html             # Page layout
 │   └── style.css              # Styling
 ├── .gitignore
-├── agent_template.py          # Shared agent logic, feedback and candidate filtering
+├── agent_template.py          # Shared agent logic, feedback and candidate filtering 
 ├── demo_random.py             # Command-line demo
 ├── evaluation_harness.py      # Agent comparison
 ├── generate_words.py          # Builds the word lists
 ├── README.md
+├── WordleResults.csv          # Latest evaluation results
 ├── word_loader.py             # Loads the word lists
 └── wordle_gui.py              # Desktop application
+```
 
 ## Sources
 
