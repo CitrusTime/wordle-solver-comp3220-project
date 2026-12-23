@@ -83,6 +83,15 @@ The Entropy Agent draws on:
 
 Word data comes from WordNet (through NLTK) and `wordfreq`.
 
+## Group Contributions
+
+| Member | Contribution |
+|---|---|
+| Kira Hall (620140743) | Random Agent, word generation, word loader, seeded randomness |
+| Jevaughn Johnson (620173043) | Letter Frequency Agent and evaluation harness |
+| Alonzo Brown (620173600) | Entropy Agent and graphical user interface |
+| Kaydeen Tucker (620142180) | Shared agent template, feedback processing, candidate filtering and gameplay modes |
+
 ## Group AI Use Statement
 
 | Tool | Used for and how |
@@ -90,5 +99,5 @@ Word data comes from WordNet (through NLTK) and `wordfreq`.
 | Google Gemini | Helped in researching and turning the trigram model and weighted entropy scoring into Python |
 | Claude | Sped up the entropy calculation with NumPy (marked in `entropy_agent.py`) |
 | Claude | Code review, and drafting this README |
-| [Other tool] | [Programming guidance, debugging or explanation of AI concepts] |
+| ChatGPT | Programming guidance and debugging  |
 
