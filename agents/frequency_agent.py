@@ -9,7 +9,7 @@ from agent_template import WordleAgent
 def get_letter_frequency(words):
     frequency_of_letter = {}
     for word in words:#creates a dictionary where the key is the lettter and the value is the frequency of the letter in the words list
-        for letter in set(word):#set is used to only count for unique letters in a given word
+        for letter in set(word.lower()):#set is used to only count for unique letters in a given word
             if letter in frequency_of_letter:
                 frequency_of_letter[letter] += 1
             else:
@@ -21,7 +21,7 @@ def word_heuristic_score(words):
     word_scores = {}
     for word in words:#assigns each word a heurestic score, which is calculated by summing the frequency of its unique letters
         score =0
-        for letters in set(word):
+        for letters in set(word.lower()):
             score += frequency_of_letter[letters]
         word_scores[word] = score 
     return word_scores
