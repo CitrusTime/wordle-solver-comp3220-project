@@ -73,6 +73,49 @@ wordle-solver-comp3220-project/
 └── wordle_gui.py              # Desktop application
 ```
 
+## Results
+
+Each agent played one game per answer word, with a limit of six guesses. Agents start with every valid word as a candidate, not only the answer list.
+
+| Length | Valid words | Answer words |
+|---|---|---|
+| 5 | 3,087 | 765 |
+| 6 | 4,313 | 813 |
+| 7 | 4,823 | 781 |
+| 8 | 4,859 | 566 |
+| 9 | 4,299 | 412 |
+| 10 | 3,358 | 288 |
+
+| Length | Agent | Success rate | Avg guesses | Elimination efficiency | Avg time per game (s) |
+|---|---|---|---|---|---|
+| 5 | Random | 96.21% | 4.14 | 81.00% | 0.009 |
+| 5 | Frequency | 98.56% | 3.75 | 83.21% | 0.012 |
+| 5 | Entropy | 100.00% | 3.47 | 87.01% | 0.119 |
+| 6 | Random | 98.52% | 3.80 | 85.34% | 0.015 |
+| 6 | Frequency | 99.88% | 3.43 | 86.39% | 0.053 |
+| 6 | Entropy | 100.00% | 3.17 | 89.29% | 0.134 |
+| 7 | Random | 99.74% | 3.42 | 87.48% | 0.029 |
+| 7 | Frequency | 99.74% | 3.15 | 87.51% | 0.069 |
+| 7 | Entropy | 100.00% | 2.92 | 90.36% | 0.146 |
+| 8 | Random | 100.00% | 3.13 | 90.00% | 0.032 |
+| 8 | Frequency | 100.00% | 2.88 | 90.03% | 0.077 |
+| 8 | Entropy | 100.00% | 2.70 | 91.07% | 0.137 |
+| 9 | Random | 100.00% | 2.85 | 90.37% | 0.053 |
+| 9 | Frequency | 100.00% | 2.73 | 88.21% | 0.076 |
+| 9 | Entropy | 100.00% | 2.47 | 89.25% | 0.113 |
+| 10 | Random | 100.00% | 2.73 | 90.37% | 0.050 |
+| 10 | Frequency | 100.00% | 2.49 | 89.21% | 0.061 |
+| 10 | Entropy | 100.00% | 2.38 | 90.00% | 0.083 |
+
+Average guesses counts solved games only. Times depend on the computer used. Entropy Agent times exclude building its pattern lookup table.
+
+### Findings
+
+- The Entropy Agent solved every game. It had the highest or joint-highest success rate at every length.
+- The Frequency Agent needed fewer guesses than the Random Agent at every length.
+- Elimination efficiency was highest for the Entropy Agent at lengths 5–8, but not at 9 or 10.
+- The Entropy Agent was the slowest per game at every length.
+
 ## Sources
 
 The Entropy Agent draws on:
