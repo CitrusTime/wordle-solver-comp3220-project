@@ -1,3 +1,5 @@
+#tests/test_entropy_agent.py
+
 import unittest
 
 from agents.entropy_agent import (EntropyAgent, calculate_weighted_entropy,

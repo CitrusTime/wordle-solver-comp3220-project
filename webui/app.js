@@ -1,4 +1,4 @@
-
+// webui/app.js
 /*
     Wordle Solver GUI Frontend
     Talks to the Python backend via pywebview.api (window.pywebview.api).
