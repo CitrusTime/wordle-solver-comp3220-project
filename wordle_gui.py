@@ -3,7 +3,7 @@ Wordle Solver desktop GUI built with pywebview (HTML/CSS/JS frontend + Python ba
 
 Reuses the existing solver agents unchanged:
     agents/random_agent.py      -> RandomAgent
-    agents/Frequency_Wordle_agent.py -> FrequencyAgent
+    agents/Frequency_Wordle_agent.py -> Frequency_Agent
     agents/entropy_agent.py     -> EntropyAgent
     agent_template.py           -> WordleAgent, get_feedback, filter_candidates
     word_loader.py              -> load_words
@@ -29,10 +29,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import webview  # noqa: E402
-from word_loader import load_words  # noqa: E402
+from word_loader import load_words, load_answers  # noqa: E402
 from agent_template import WordleAgent, get_feedback, filter_candidates  # noqa: E402
 from agents.random_agent import RandomAgent  # noqa: E402
-from agents.frequency_agent import FrequencyAgent  # noqa: E402
+from agents.Frequency_Wordle_agent import Frequency_Agent  # noqa: E402
 from agents.entropy_agent import EntropyAgent  # noqa: E402
 
 
@@ -86,7 +86,7 @@ class SuggestionResponse(TypedDict):
 
 AGENT_CLASSES: dict[AgentName, type[WordleAgent]] = {
     'random': RandomAgent,
-    'frequency': FrequencyAgent,
+    'frequency': Frequency_Agent,
     'entropy': EntropyAgent,
 }
 
@@ -162,12 +162,12 @@ class GameSession:
             if not word.isalpha():
                 raise ValueError('Custom word must contain letters only.')
             
-            if word not in set(self.valid_words):
-                raise ValueError(f'"{word}" is not in the {length}-letter word list.')
+            if word not in load_answers(length):
+                raise ValueError(f'"{word}" is not in the {length}-letter answer list.')
             
             self.secret = word
         else:
-            self.secret = random.choice(self.answers)
+            self.secret = random.choice(load_answers(length))
 
         if mode == 'assisted':
             self.suggestion = self.get_suggestion()
@@ -296,13 +296,13 @@ class SolverSession:
                 self.status = 'failed'
                 self._add_log('Error: custom secret is empty.')
                 return self._state()
-            if word not in valid_words:
+            if word not in load_answers(length):
                 self.status = 'failed'
                 self._add_log('Error: invalid custom secret.')
                 return self._state()
             self.secret = word
         else:
-            self.secret = random.choice(answers)
+            self.secret = random.choice(load_answers(length))
 
         # Seeding only makes sense against the on-screen game's own secret
         if seed_from_current and seed:
