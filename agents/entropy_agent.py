@@ -85,20 +85,19 @@ def fast_entropy(guess: np.ndarray, secrets: np.ndarray, probs: np.ndarray) -> f
     Same result as calculate_weighted_entropy, for all candidates at once.
     AI Optimization by Claude
     """
-    green = secrets == guess
-    codes = np.zeros(len(secrets), dtype=np.int64)
-    for i, letter in enumerate(guess):
-        available = ((secrets == letter) & ~green).sum(axis=1)
-        used = np.zeros(len(secrets), dtype=np.int64)
-        for j in range(i):
-            if guess[j] == letter:
-                used += ~green[:, j]
-        yellow = ~green[:, i] & (available > used)
-        codes = codes * 3 + 2 * green[:, i] + yellow
-    _, inverse = np.unique(codes, return_inverse=True)
-    p = np.bincount(inverse, weights=probs)
-    p = p[p > 0]
-    return float(-(p * np.log2(p)).sum())
+    _, inverse = np.unique(pattern_codes(guess, secrets), return_inverse=True)
+    return entropy_of(inverse, probs)
+
+
+def build_pattern_table(codes: np.ndarray) -> np.ndarray:
+    """
+    table[g, s] is the pattern id of guess g against secret s. Ids are numbered
+    from 0 per guess so that bincount stays small. AI Optimization by Claude
+    """
+    table = np.empty((len(codes), len(codes)), dtype=np.uint16)
+    for g, code in enumerate(codes):
+        table[g] = np.unique(pattern_codes(code, codes), return_inverse=True)[1]
+    return table
 
 
 def compute_ngram_priors(
