@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wordle Solver</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Wordle Solver</h1>
+      <div id="top-status" class="status"></div>
+    </header>
+
+    <!-- Toolbar ---------------------------------------------------------->
+    <div class="toolbar">
+      <div class="group">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="manual">Play by yourself</option>
+          <option value="assisted">Assisted by agent</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="agent">Agent</label>
+        <select id="agent">
+          <option value="random">Random</option>
+          <option value="frequency">Frequency (letter-heuristic)</option>
+          <option value="entropy">Entropy (information-based)</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="length">Word length</label>
+        <select id="length"></select>
+      </div>
+
+      <div class="group">
+        <label for="secret-source">Secret word</label>
+        <select id="secret-source">
+          <option value="random">Random (computer picks)</option>
+          <option value="custom">Custom (you type it)</option>
+        </select>
+      </div>
+
+      <div class="group custom-wrap">
+        <input type="text" id="custom-secret" maxlength="10"
+               placeholder="e.g. crane" spellcheck="false" autocomplete="off" />
+      </div>
+
+      <button id="new-game" class="btn-primary">New Game</button>
+    </div>
+
+    <!-- Main area: board + keyboard + side panel ------------------------->
+    <div class="main">
+      <div class="board-col">
+        <div id="board" class="board"></div>
+
+        <div id="guess-input-wrap" class="guess-wrap">
+          <input type="text" id="guess-input" maxlength="10" spellcheck="false" autocomplete="off"
+                 placeholder="Type a 5-letter word and press Enter" />
+          <button id="guess-submit" class="btn">Enter</button>
+        </div>
+
+        <div class="keyboard" id="keyboard"></div>
+
+        <div id="guess-status" class="hint"></div>
+        <div id="candidates-info" class="hint"></div>
+
+        <!-- Assisted-mode suggestion card (shown only when assisted) --->
+        <div id="assisted-card" class="card assisted hidden">
+          <div class="card-head">Agent Assistant <span id="agent-chip"></span></div>
+          <div class="card-body">
+            <div class="suggestion-row">
+              <strong id="suggestion-word">-----</strong>
+              <button id="use-suggestion" class="btn">Use this word</button>
+            </div>
+            <div id="suggestion-candidates" class="small"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <!-- Autonomous Solver card (always visible) ---------------------->
+        <div id="solver-card" class="card solver">
+          <div class="card-head">Autonomous Solver <span class="pill" id="solver-pill">Idle</span></div>
+          <div class="card-body">
+            <div class="group">
+              <label>Agent</label>
+              <select id="solver-agent">
+                <option value="random">Random</option>
+                <option value="frequency">Frequency</option>
+                <option value="entropy">Entropy</option>
+              </select>
+            </div>
+            <div class="group">
+              <label>Secret</label>
+              <select id="solver-secret-source">
+                <option value="random">Random</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="group custom-wrap">
+              <input type="text" id="solver-custom-secret" maxlength="10"
+                     placeholder="e.g. crane" spellcheck="false" autocomplete="off" />
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="seed-from-current" />
+              <label for="seed-from-current">Seed from current game state</label>
+            </div>
+            <div class="solver-controls">
+              <button id="solver-start" class="btn-primary">Start Solver</button>
+              <button id="solver-stop" class="btn" disabled>Stop</button>
+              <button id="solver-step" class="btn" disabled>Step once</button>
+            </div>
+
+            <div class="solver-meta small">
+              <div><strong>Status:</strong> <span id="solver-status-text">--</span></div>
+              <div><strong>Guess:</strong> <span id="solver-turn-text">0 / 6</span></div>
+              <div><strong>Candidates:</strong> <span id="solver-cand-text">--</span></div>
+            </div>
+
+            <div id="solver-log" class="log"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

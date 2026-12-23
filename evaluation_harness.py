@@ -5,7 +5,7 @@
 
 import time
 import csv
-from agents.Frequency_Wordle_agent import Frequency_Agent
+from agents.frequency_agent import FrequencyAgent
 from agents.random_agent import RandomAgent
 #from agents.Entropy
 from word_loader import load_words
@@ -110,7 +110,7 @@ if __name__ == "__main__":
     for length in range(5, 11):#loops from 5 - 10 word lengths 
         words = load_words(length)
 
-        frequency_agent = Frequency_Agent(words, words, length)
+        frequency_agent = FrequencyAgent(words, words, length)
         random_agent = RandomAgent(words, words, length)
         #entropy_agent = EntropyAgent()
         print(f"Beginning Evaluation of Agents for {length}-letter words")#prints evaluation

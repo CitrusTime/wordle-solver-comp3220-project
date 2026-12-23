@@ -3,10 +3,12 @@ from collections import Counter
 from collections.abc import Iterable
 from typing import TypedDict
 
+
 class PlayResult(TypedDict):
     solved: bool
     guesses: int
     candidate_counts: list[int]
+
 
 def get_feedback(guess: str, secret: str) -> str:
     n = len(guess)
