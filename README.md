@@ -68,7 +68,6 @@ wordle-solver-comp3220-project/
 ├── evaluation_harness.py      # Agent comparison
 ├── generate_words.py          # Builds the word lists
 ├── README.md
-├── WordleResults.csv          # Latest evaluation results
 ├── word_loader.py             # Loads the word lists
 └── wordle_gui.py              # Desktop application
 ```
