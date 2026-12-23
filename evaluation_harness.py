@@ -3,12 +3,13 @@
 #Final Group Project
 
 
+
 import time
 import csv
 from agents.frequency_agent import FrequencyAgent
 from agents.random_agent import RandomAgent
-#from agents.Entropy
-from word_loader import load_words
+from agents.entropy_agent import EntropyAgent
+from word_loader import load_words, load_answers
 
 def test_agents(agent, words):
 
@@ -28,6 +29,7 @@ def test_agents(agent, words):
     """
     games_won = 0
     games_played = 0
+    games_skipped = 0 #stores number of games skipped which can arise due to invalid guesses
     guesses = []
     execution_times = []
     elimination_rates =[]
@@ -40,6 +42,7 @@ def test_agents(agent, words):
 
         except ValueError as e :
             print(f"Encountered an Error. Word {word} was skipped: {e}")
+            games_skipped+=1
             continue
 
         exec_time = end-start
@@ -60,7 +63,7 @@ def test_agents(agent, words):
         if len(elim_efficiency_per_game) > 0:#checks to see if at least one elimination efficiency calculation was performed
             elimination_rates.append(calculate_average(elim_efficiency_per_game))
 
-    return {"Success Rate(%)": round(success_rate(games_won, games_played),4),"Average Number of Guesses": round(calculate_average(guesses),4), #returns a dictionary of statistics 
+    return {"Success Rate(%)": round(success_rate(games_won, games_played+games_skipped),4),"Average Number of Guesses": round(calculate_average(guesses),4), #returns a dictionary of statistics 
             "Average Execution Time(s)": round(calculate_average(execution_times),8),
         "Average Elimination Efficiency(%)": round(calculate_average(elimination_rates),4)
     }
@@ -109,30 +112,32 @@ if __name__ == "__main__":
 
     for length in range(5, 11):#loops from 5 - 10 word lengths 
         words = load_words(length)
+        answers = load_answers(length)
 
-        frequency_agent = FrequencyAgent(words, words, length)
-        random_agent = RandomAgent(words, words, length)
-        #entropy_agent = EntropyAgent()
+        frequency_agent = FrequencyAgent(words, words, length) # Initialises an instance of the agent class where all valid guess words are the same as its initial pool of candidate words
+        random_agent = RandomAgent(words, words, length,seed=67)
+        entropy_agent = EntropyAgent(words,words,length)
         print(f"Beginning Evaluation of Agents for {length}-letter words")#prints evaluation
 
-        frequency_results = test_agents(frequency_agent, words)
-        random_results = test_agents(random_agent, words)
+        frequency_results = test_agents(frequency_agent, answers) #tests each agent by playing a game for every possible secret word
+        random_results = test_agents(random_agent, answers)
+        entropy_results = test_agents(entropy_agent, answers)
  
-        frequency_results["Agent"] = "Frequency" #adds key pair value for Agent and the type
+        frequency_results["Agent"] = "Frequency" #adds key-value pair for agent and the type
         random_results["Agent"] = "Random"
-        #entropy_results["Agent"] = "Entropy"
+        entropy_results["Agent"] = "Entropy"
 
-        frequency_results["Word Length"] = length #adds key pair value for the length of word tested
+        frequency_results["Word Length"] = length #adds key-value pair for the length of word tested
         random_results["Word Length"] = length
-        #entropy_results["Word Length"] = length
+        entropy_results["Word Length"] = length
 
         results_list.append(frequency_results)
         results_list.append(random_results)
-        #results_list.append(entropy_results)
+        results_list.append(entropy_results)
 
         print("Frequency Agent: ", frequency_results)
         print("Random Agent: ", random_results)
-        #print("Entropy Agent: ",entropy_results)
+        print("Entropy Agent: ",entropy_results)
 
     export_stat_results(results_list)
 
