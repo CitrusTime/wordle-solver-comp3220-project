@@ -1274,7 +1274,6 @@ egomaniac
 egotistic
 egregious
 eightfold
-ejaculate
 elaborate
 elastomer
 electoral
@@ -1535,7 +1534,6 @@ filmmaker
 financial
 financier
 financing
-fingering
 fingertip
 finishing
 firebrand
@@ -1700,7 +1698,6 @@ glutamate
 glutamine
 glutinous
 glycerine
-goddamned
 godfather
 godliness
 godmother
@@ -2339,7 +2336,6 @@ martyrdom
 marvelous
 masculine
 masochism
-masochist
 massively
 masterful
 mastering
@@ -2775,11 +2771,9 @@ pedagogue
 pederasty
 pediatric
 pedometer
-pedophile
 pencilled
 pendragon
 pendulous
-penetrate
 peninsula
 penitence
 penniless
@@ -3870,7 +3864,6 @@ thickness
 thirtieth
 thrashing
 threefold
-threesome
 threonine
 threshing
 threshold

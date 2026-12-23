@@ -258,7 +258,6 @@ export
 extend
 extent
 fabric
-facial
 facing
 factor
 fairly
@@ -469,7 +468,6 @@ mostly
 mother
 motion
 moving
-murder
 murphy
 muscle
 museum
@@ -523,7 +521,6 @@ period
 permit
 person
 phrase
-pissed
 placed
 planet
 played
@@ -652,13 +649,11 @@ series
 server
 settle
 severe
-sexual
 shades
 shadow
 shaped
 shared
 shield
-shitty
 shorts
 shower
 sierra
@@ -708,11 +703,9 @@ stress
 strict
 strike
 string
-stroke
 strong
 struck
 studio
-stupid
 submit
 subtle
 subway
@@ -789,7 +782,6 @@ varied
 vessel
 victim
 victor
-virgin
 vision
 visual
 volume

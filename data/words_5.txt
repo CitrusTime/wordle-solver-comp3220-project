@@ -271,7 +271,6 @@ bigot
 bijou
 bilge
 billy
-bimbo
 binge
 bingo
 biome
@@ -280,7 +279,6 @@ biped
 birch
 birth
 bison
-bitch
 biter
 bitty
 black
@@ -331,7 +329,6 @@ bogie
 bogus
 bolus
 boned
-boner
 bones
 boney
 bongo
@@ -433,7 +430,6 @@ bursa
 burst
 busby
 bushy
-busty
 butch
 butte
 butty
@@ -527,7 +523,6 @@ chime
 chimp
 china
 chine
-chink
 chino
 chips
 chirp
@@ -755,7 +750,6 @@ diary
 dicey
 dicky
 digit
-dildo
 dimer
 dimly
 dinar
@@ -792,7 +786,6 @@ donna
 donor
 donut
 doped
-dopey
 doric
 dosed
 dotty
@@ -833,7 +826,6 @@ droop
 dross
 drove
 drown
-drunk
 dryad
 dryer
 dryly
@@ -841,7 +833,6 @@ ducal
 ducat
 duchy
 ducky
-dummy
 dumps
 dumpy
 dunce
@@ -911,7 +902,6 @@ epoxy
 equal
 equip
 erase
-erect
 ergot
 erica
 erode
@@ -947,7 +937,6 @@ faced
 facet
 faded
 faery
-fagot
 faint
 fairy
 faith
@@ -957,7 +946,6 @@ falls
 false
 famed
 fancy
-fanny
 farce
 fatal
 fated
@@ -1126,7 +1114,6 @@ gamey
 gamma
 gammy
 gamut
-ganja
 gassy
 gator
 gaudy
@@ -1157,7 +1144,6 @@ gizmo
 glace
 glade
 gland
-glans
 glare
 glass
 glaze
@@ -1327,16 +1313,12 @@ holey
 holla
 holly
 homer
-homey
 honey
-honky
 honor
-hooch
 hooks
 hooky
 hoops
 horde
-horny
 horse
 horst
 hotel
@@ -1358,11 +1340,9 @@ humus
 hunch
 hurry
 husky
-hussy
 hutch
 hydra
 hyena
-hymen
 hyoid
 icing
 ideal
@@ -1436,7 +1416,6 @@ juicy
 julep
 jumbo
 jumpy
-junky
 junta
 juror
 kafir
@@ -1456,7 +1435,6 @@ kiang
 kiddy
 kiley
 kinda
-kinky
 kiosk
 kitty
 klutz
@@ -1534,7 +1512,6 @@ lemur
 lense
 lento
 leone
-leper
 levee
 level
 lever
@@ -1585,7 +1562,6 @@ loess
 lofty
 logic
 lohan
-loins
 lolly
 loner
 loony
@@ -1619,7 +1595,6 @@ lupin
 lupus
 lurch
 lurid
-lusty
 lying
 lymph
 lynch
@@ -1756,7 +1731,6 @@ moral
 moray
 morel
 mores
-moron
 morph
 mosey
 mossy
@@ -1802,13 +1776,11 @@ nacho
 nadir
 naira
 naive
-naked
 names
 nance
 nandu
 nanna
 nanny
-nappy
 nardo
 nasal
 nasty
@@ -1819,7 +1791,6 @@ navel
 nawab
 needs
 needy
-negro
 negus
 neigh
 nerve
@@ -1830,7 +1801,6 @@ nexus
 niche
 niece
 nifty
-nigga
 night
 nigra
 nihil
@@ -1884,19 +1854,16 @@ onset
 oomph
 opera
 opine
-opium
 optic
 orang
 orbit
 order
-organ
 oriel
 other
 otter
 ounce
 outdo
 outer
-ovary
 ovate
 overt
 ovoid
@@ -1908,7 +1875,6 @@ oxide
 ozone
 pacer
 pacha
-paddy
 padre
 paean
 pagan
@@ -1924,7 +1890,6 @@ panic
 pansy
 panto
 pants
-panty
 papal
 paper
 pappa
@@ -1938,7 +1903,6 @@ pasha
 passe
 pasta
 paste
-pasty
 patch
 pater
 patio
@@ -1959,7 +1923,6 @@ pecan
 pedal
 peeve
 penal
-penis
 penne
 penny
 peony
@@ -1991,7 +1954,6 @@ pilar
 piles
 pilot
 pinch
-pinko
 pinky
 pinna
 pinto
@@ -2040,13 +2002,11 @@ pooch
 poppy
 porch
 porgy
-porno
 porta
 posed
 poser
 posit
 posse
-potty
 pouch
 pound
 power
@@ -2056,7 +2016,6 @@ prawn
 preen
 press
 price
-prick
 pricy
 pride
 prima
@@ -2080,13 +2039,10 @@ proud
 prove
 prowl
 proxy
-prude
 prune
 psalm
 psyop
 pubes
-pubic
-pubis
 pudge
 pudgy
 puffy
@@ -2095,7 +2051,6 @@ pulse
 punch
 punic
 punks
-punky
 pupal
 pupil
 puppy
@@ -2103,7 +2058,6 @@ puree
 purge
 purse
 pushy
-pussy
 putty
 pygmy
 pylon
@@ -2115,7 +2069,6 @@ quart
 quash
 quasi
 queen
-queer
 quell
 query
 quest
@@ -2149,8 +2102,6 @@ ramus
 ranch
 randy
 range
-raped
-raper
 rapid
 raspy
 ratan
@@ -2201,7 +2152,6 @@ retro
 retry
 reuse
 revel
-revue
 rhino
 rhyme
 ricin
@@ -2335,7 +2285,6 @@ scowl
 scram
 scrap
 scree
-screw
 scrim
 scrip
 scrub
@@ -2353,7 +2302,6 @@ segue
 seine
 seize
 selva
-semen
 senna
 sense
 sepia
@@ -2401,7 +2349,6 @@ shiny
 shire
 shirk
 shirt
-shite
 shiva
 shoal
 shock
@@ -2440,13 +2387,11 @@ singe
 sinus
 siren
 sisal
-sissy
 sitar
 sixer
 sixth
 sixty
 sized
-skank
 skate
 skeet
 skein
@@ -2467,7 +2412,6 @@ slant
 slash
 slate
 slaty
-slave
 sleek
 sleep
 sleet
@@ -2479,7 +2423,6 @@ slimy
 sling
 slink
 sloop
-slope
 slosh
 sloth
 slump
@@ -2518,10 +2461,8 @@ snore
 snort
 snout
 snowy
-snuff
 soapy
 sober
-sodom
 softy
 soggy
 solar
@@ -2558,7 +2499,6 @@ spell
 spelt
 spend
 spent
-sperm
 spice
 spicy
 spiel
@@ -2590,7 +2530,6 @@ spree
 sprig
 sprit
 sprue
-spunk
 spurn
 spurt
 squab
@@ -2664,7 +2603,6 @@ strap
 straw
 stray
 strep
-strip
 strop
 strum
 strut
@@ -2838,7 +2776,6 @@ titan
 titer
 tithe
 title
-titty
 tizzy
 toady
 toast
@@ -2875,7 +2812,6 @@ trade
 trail
 train
 trait
-tramp
 trash
 trawl
 tread
@@ -2953,13 +2889,11 @@ unite
 unity
 unlit
 untie
-unwed
 unzip
 upend
 upper
 upset
 urban
-urine
 usage
 usher
 using
@@ -3011,18 +2945,14 @@ visor
 vista
 vital
 vivid
-vixen
 vocal
-vodka
 vogue
 voice
 voile
-vomit
 voter
 vouch
 vowel
 vroom
-vulva
 wacko
 wacky
 wafer
@@ -3057,7 +2987,6 @@ weigh
 weird
 welch
 welsh
-wench
 whack
 whale
 wharf
@@ -3078,7 +3007,6 @@ white
 whizz
 whole
 whoop
-whore
 whorl
 widen
 widow
@@ -3099,7 +3027,6 @@ witty
 woman
 wonky
 woods
-woody
 wooly
 woozy
 words
