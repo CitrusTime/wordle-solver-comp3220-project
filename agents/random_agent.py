@@ -1,3 +1,5 @@
+#agents/random_agent.py
+
 import random
 from agent_template import WordleAgent
 
