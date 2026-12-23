@@ -83,7 +83,7 @@ The Entropy Agent draws on:
 
 Word data comes from WordNet (through NLTK) and `wordfreq`.
 
-## AI Use Statement
+## Group AI Use Statement
 
 | Tool | Used for and how |
 |---|---|---|
