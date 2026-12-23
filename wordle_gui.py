@@ -3,7 +3,7 @@ Wordle Solver desktop GUI built with pywebview (HTML/CSS/JS frontend + Python ba
 
 Reuses the existing solver agents unchanged:
     agents/random_agent.py      -> RandomAgent
-    agents/frequency_agent.py   -> Frequency_Agent
+    agents/frequency_agent.py   -> FrequencyAgent
     agents/entropy_agent.py     -> EntropyAgent
     agent_template.py           -> WordleAgent, get_feedback, filter_candidates
     word_loader.py              -> load_words
