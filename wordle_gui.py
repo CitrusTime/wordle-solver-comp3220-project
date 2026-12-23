@@ -3,7 +3,7 @@ Wordle Solver desktop GUI built with pywebview (HTML/CSS/JS frontend + Python ba
 
 Reuses the existing solver agents unchanged:
     agents/random_agent.py      -> RandomAgent
-    agents/Frequency_Wordle_agent.py -> Frequency_Agent
+    agents/frequency_agent.py   -> Frequency_Agent
     agents/entropy_agent.py     -> EntropyAgent
     agent_template.py           -> WordleAgent, get_feedback, filter_candidates
     word_loader.py              -> load_words
@@ -134,22 +134,8 @@ class GameSession:
         secret_source: str,
         custom_secret: str
     ) -> GameState:
-        self.mode = mode
-        self.agent_name = agent_name
-        self.length = length
-        self.status = 'playing'
-        self.guesses = []
-        self.candidates = []
-        self.message = ''
-        self.suggestion = None
-
         words = load_words(length)
-        self.valid_words = set(words)
-        self.answers = list(self.valid_words)
-        self.candidates = list(self.answers)
-
-        if mode == 'assisted':
-            self.agent = create_agent(agent_name, self.valid_words, self.answers, length)
+        answers = load_answers(length)
 
         if secret_source == 'custom':
             word = (custom_secret or '').strip().lower()
@@ -165,13 +151,27 @@ class GameSession:
             if word not in load_answers(length):
                 raise ValueError(f'"{word}" is not in the {length}-letter answer list.')
             
-            self.secret = word
+            secret = word
         else:
-            self.secret = random.choice(load_answers(length))
+            secret = random.choice(load_answers(length))
 
+        self.mode = mode
+        self.agent_name = agent_name
+        self.length = length
+        self.secret = secret
+        self.status = 'playing'
+        self.guesses = []
+        self.candidates = []
+        self.message = ''
+        self.suggestion = None
+        self.valid_words = set(words)
+        self.answers = list(self.valid_words)
+        self.candidates = list(self.answers)
+        
         if mode == 'assisted':
+            self.agent = create_agent(agent_name, self.valid_words, self.answers, length)
             self.suggestion = self.get_suggestion()
-
+            
         return self._state()
 
     def submit_guess(self, guess: str) -> GameState:
