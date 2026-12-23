@@ -1,3 +1,5 @@
+#generate_words.py
+
 from wordfreq import top_n_list, zipf_frequency
 from nltk.corpus import wordnet
 from pathlib import Path
