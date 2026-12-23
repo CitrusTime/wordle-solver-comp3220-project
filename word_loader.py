@@ -1,3 +1,4 @@
+#word_loader.py
 from pathlib import Path
 
 def load_words(length: int) -> list[str]:
