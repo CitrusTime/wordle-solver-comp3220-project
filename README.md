@@ -126,7 +126,7 @@ The Entropy Agent draws on:
 
 Word data comes from WordNet (through NLTK) and `wordfreq`.
 
-## Group Contributions
+## Primary Group Contributions
 
 | Member | Contribution |
 |---|---|
