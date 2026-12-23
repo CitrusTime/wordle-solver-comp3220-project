@@ -1,5 +1,5 @@
-# agents/entropy-agent
-# Name: Alonzo Brown, ID#: 620173600
+#agents/entropy-agent.py
+#Name: Alonzo Brown, ID#: 620173600
 
 from collections import Counter, defaultdict
 import math
