@@ -85,10 +85,10 @@ Word data comes from WordNet (through NLTK) and `wordfreq`.
 
 ## AI Use Statement
 
-| Tool | Used by | Used for and how |
+| Tool | Used for and how |
 |---|---|---|
-| Google Gemini | Alonzo Brown | Helped turn the trigram model and weighted entropy scoring into Python |
-| Claude | Alonzo Brown | Sped up the entropy calculation with NumPy (marked in `entropy_agent.py`) |
-| Claude | [Name] | Code review, and drafting this README |
+| Google Gemini | Helped in researching and turning the trigram model and weighted entropy scoring into Python |
+| Claude | Sped up the entropy calculation with NumPy (marked in `entropy_agent.py`) |
+| Claude | Code review, and drafting this README |
 | [Other tool] | [Name] | [Programming guidance, debugging or explanation of AI concepts] |
 
