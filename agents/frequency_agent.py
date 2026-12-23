@@ -1,8 +1,11 @@
+#agents/frequency_agent.py
+
 #Name: Jevaguhn Johnson
 #Course ID#: COMP3220
 #Final Group Project
 
 from agent_template import WordleAgent
+
 def get_letter_frequency(words):
     frequency_of_letter = {}
     for word in words:#creates a dictionary where the key is the lettter and the value is the frequency of the letter in the words list
@@ -27,12 +30,10 @@ def word_heuristic_score(words):
 def select_word(words):#chooses word based on how frequent its letters are
     if not words:
         raise ValueError("No candidates remaining")
-    Word_scores = word_heuristic_score(words)
-    return max(Word_scores, key=Word_scores.get)
+    word_scores = word_heuristic_score(words)
+    return max(sorted(Word_scores), key=word_scores.get)
 
 
 class FrequencyAgent(WordleAgent):#class initialisation
     def choose_guess(self, candidates, history):
         return select_word(candidates)
-
-
