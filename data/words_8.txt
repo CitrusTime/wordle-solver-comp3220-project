@@ -251,7 +251,6 @@ arpeggio
 arranged
 arranger
 arrogant
-arsehole
 arsenide
 arsonist
 artefact
@@ -577,7 +576,6 @@ bullfrog
 bullhead
 bullhorn
 bullring
-bullshit
 bullying
 bumbling
 buncombe
@@ -800,7 +798,6 @@ clinical
 clinking
 clipping
 clitoral
-clitoris
 clocking
 clogging
 cloister
@@ -1176,7 +1173,6 @@ diatomic
 diatonic
 diatribe
 diazepam
-dickhead
 dictated
 dictator
 didactic
@@ -1490,7 +1486,6 @@ equation
 equipped
 erectile
 erecting
-erection
 eruption
 eruptive
 erythema
@@ -1625,7 +1620,6 @@ feelings
 feigning
 feldspar
 felicity
-fellatio
 feminine
 feminism
 feminist
@@ -1749,7 +1743,6 @@ foreland
 foremost
 forensic
 foreplay
-foreskin
 forested
 forester
 forestry
@@ -1804,7 +1797,6 @@ frugally
 fruitful
 fruiting
 fruition
-fuckhead
 fugitive
 fullback
 fullness
@@ -3590,7 +3582,6 @@ retailer
 retained
 retainer
 retaking
-retarded
 reticent
 retiring
 retrieve
@@ -3718,7 +3709,6 @@ scaffold
 scalable
 scallion
 scanning
-scantily
 scapular
 scarcely
 scarcity
@@ -3752,7 +3742,6 @@ scrapper
 scratchy
 screamer
 screener
-screwing
 scribble
 scripted
 scrounge
@@ -3858,9 +3847,7 @@ shipment
 shipping
 shipyard
 shirking
-shithead
 shitless
-shitting
 shocking
 shoehorn
 shoelace
@@ -4365,7 +4352,6 @@ terribly
 terrific
 tertiary
 testator
-testicle
 tethered
 textbook
 textured

@@ -884,7 +884,6 @@ crispy
 critic
 crocus
 crosse
-crotch
 croton
 crouch
 cruddy
@@ -1117,7 +1116,6 @@ donate
 dongle
 donkey
 doodle
-doofus
 doomed
 dormer
 dorsal
@@ -1127,7 +1125,6 @@ doting
 dotted
 double
 doubly
-douche
 doughy
 downer
 dozens
@@ -1253,7 +1250,6 @@ equity
 eraser
 ermine
 eroded
-erotic
 errand
 errant
 erring
@@ -1308,7 +1304,6 @@ fabian
 fabled
 fabric
 facade
-facial
 facile
 facing
 factor
@@ -1316,7 +1311,6 @@ fading
 faecal
 faeces
 faerie
-faggot
 fairly
 fakery
 falcon
@@ -1409,7 +1403,6 @@ fizzle
 flabby
 flagon
 flakey
-flange
 flashy
 flatly
 flaunt
@@ -1447,7 +1440,6 @@ folder
 folksy
 follow
 foment
-fondle
 fondly
 fondue
 foodie
@@ -1500,8 +1492,6 @@ frugal
 fruity
 frumpy
 frying
-fucker
-fuckup
 fueled
 fulfil
 fuller
@@ -1577,7 +1567,6 @@ gibbet
 gibbon
 gifted
 giggle
-gigolo
 gilded
 gilder
 gillie
@@ -1613,7 +1602,6 @@ goatee
 gobble
 goblet
 goblin
-goddam
 godson
 goggle
 goiter
@@ -1653,7 +1641,6 @@ greyed
 grieve
 grille
 grimly
-gringo
 gripes
 grisly
 gritty
@@ -1766,8 +1753,6 @@ hereto
 hermit
 hernia
 heroic
-heroin
-herpes
 hexane
 heyday
 hiatus
@@ -1805,13 +1790,10 @@ honest
 honour
 hoodoo
 hoofed
-hookah
 hooked
-hooker
 hookup
 hoopla
 hooray
-hooter
 hoover
 hopper
 horned
@@ -1837,7 +1819,6 @@ humbug
 hummer
 hummus
 humour
-humped
 hunger
 hungry
 hunker
@@ -1879,9 +1860,7 @@ impost
 impugn
 impure
 inborn
-inbred
 incase
-incest
 incite
 income
 indeed
@@ -1996,7 +1975,6 @@ jumper
 jungle
 junior
 junket
-junkie
 jurist
 justly
 kaffir
@@ -2335,7 +2313,6 @@ menace
 menage
 menial
 mensch
-menses
 mental
 mentor
 mercer
@@ -2407,7 +2384,6 @@ mohair
 mohawk
 moiety
 molded
-molest
 mollie
 moloch
 molten
@@ -2453,7 +2429,6 @@ mugger
 muller
 mullet
 mumble
-murder
 murine
 murmur
 murphy
@@ -2482,7 +2457,6 @@ mystic
 mythic
 namely
 naming
-napalm
 napkin
 napped
 narrow
@@ -2521,14 +2495,11 @@ niacin
 nibble
 nicely
 nickel
-nigger
-niggle
 nimble
 nimbly
 nimbus
 ninety
 nipper
-nipple
 nitric
 nitwit
 nobody
@@ -2561,7 +2532,6 @@ nutmeg
 nutter
 nuzzle
 nylons
-nympho
 object
 oblate
 oblige
@@ -2601,19 +2571,16 @@ opened
 opener
 openly
 operon
-opiate
 oppose
 optics
 option
 oracle
-orally
 orange
 orator
 orchid
 ordain
 ordeal
 organs
-orgasm
 orient
 origin
 oriole
@@ -2728,7 +2695,6 @@ peanut
 pearly
 peavey
 pebble
-pecker
 pectin
 pedant
 peddle
@@ -2741,7 +2707,6 @@ pellet
 pelvic
 pelvis
 pencil
-penile
 penman
 penury
 people
@@ -2762,7 +2727,6 @@ petrel
 petrol
 petter
 pewter
-peyote
 pharma
 pharos
 phenol
@@ -2805,7 +2769,6 @@ piping
 piquet
 piracy
 pirate
-pissed
 pistol
 piston
 pitman
@@ -3013,7 +2976,6 @@ ranked
 ranker
 ransom
 rapier
-rapist
 rappel
 rapper
 raptor
@@ -3058,17 +3020,13 @@ recode
 recoil
 record
 recoup
-rectal
 rector
-rectum
-rectus
 recuse
 redact
 redden
 redeem
 redeye
 reduce
-reefer
 refill
 refine
 reflex
@@ -3142,7 +3100,6 @@ resume
 retail
 retain
 retake
-retard
 retell
 retina
 retire
@@ -3259,8 +3216,6 @@ sacred
 sacrum
 sadden
 saddle
-sadism
-sadist
 safari
 safely
 safety
@@ -3343,7 +3298,6 @@ scythe
 seabed
 sealed
 sealer
-seaman
 seamed
 seance
 search
@@ -3357,7 +3311,6 @@ secret
 sector
 secure
 sedate
-seduce
 seeded
 seeing
 seeker
@@ -3402,7 +3355,6 @@ sexism
 sexist
 sextet
 sexton
-sexual
 shabby
 shaded
 shades
@@ -3435,7 +3387,6 @@ shimmy
 shiner
 shinny
 shisha
-shitty
 shiver
 shoddy
 shofar
@@ -3508,8 +3459,6 @@ slalom
 slater
 slaver
 slayer
-sleaze
-sleazy
 sledge
 sleepy
 sleeve
@@ -3544,13 +3493,10 @@ smooch
 smooth
 smudge
 smugly
-smutty
 snappy
-snatch
 snazzy
 sneaky
 sneeze
-sniper
 snitch
 snobby
 snoopy
@@ -3673,7 +3619,6 @@ stator
 statue
 status
 steady
-steamy
 steely
 stench
 steppe
@@ -3692,7 +3637,6 @@ stocky
 stodgy
 stoker
 stolid
-stoned
 stoner
 stooge
 storey
@@ -3715,7 +3659,6 @@ stripe
 stripy
 strive
 strobe
-stroke
 stroll
 stroma
 strong
@@ -3726,7 +3669,6 @@ stucco
 studio
 stuffy
 stumpy
-stupid
 stupor
 sturdy
 styler
@@ -3812,7 +3754,6 @@ tallis
 tallow
 tamale
 tamper
-tampon
 tandem
 tangle
 tanker
@@ -3838,7 +3779,6 @@ taster
 tattle
 tattoo
 tavern
-tawdry
 taxing
 taxman
 teacup
@@ -3866,7 +3806,6 @@ tenure
 terror
 tested
 tester
-testis
 tether
 tetrad
 thanks
@@ -3900,7 +3839,6 @@ throne
 throng
 thrown
 thrush
-thrust
 thusly
 thwack
 thwart
@@ -3924,7 +3862,6 @@ timing
 tinder
 tingle
 tinker
-tinkle
 tinned
 tinsel
 tipped
@@ -3953,7 +3890,6 @@ topple
 torpor
 torque
 torrid
-tosser
 tossup
 totter
 toucan
@@ -3968,7 +3904,6 @@ trader
 tragic
 tragus
 trance
-trashy
 trauma
 travel
 treaty
@@ -4051,7 +3986,6 @@ unable
 unborn
 unclog
 uncool
-undies
 undine
 undone
 unduly
@@ -4133,16 +4067,13 @@ urchin
 ureter
 urgent
 urging
-urinal
 usable
 useful
-uterus
 utmost
 utopia
 vacant
 vacate
 vacuum
-vagina
 vainly
 valine
 valise
@@ -4197,7 +4128,6 @@ vilify
 violet
 violin
 virago
-virgin
 virile
 virion
 virtue
@@ -4214,8 +4144,6 @@ vortex
 voting
 votive
 voyage
-voyeur
-vulgar
 waddle
 waders
 wading
@@ -4235,7 +4163,6 @@ walrus
 wampum
 wander
 waning
-wanker
 wanted
 wanton
 warble
@@ -4271,12 +4198,9 @@ webbed
 webcam
 wedded
 wedged
-wedgie
 weekly
-weenie
 weevil
 weight
-weirdo
 welder
 welter
 wester
@@ -4294,7 +4218,6 @@ whiney
 whinny
 whisky
 whiten
-whitey
 wholly
 whoosh
 wicked

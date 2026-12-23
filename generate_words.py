@@ -1,6 +1,7 @@
 from wordfreq import top_n_list, zipf_frequency
 from nltk.corpus import wordnet
 from pathlib import Path
+from better_profanity import profanity
 
 # Obtain English dictionary words from WordNet
 dictionary_words = set()
@@ -27,6 +28,7 @@ for length in range(5, 11):
         word for word in words
         if len(word) == length
         and word in dictionary_words
+        and not profanity.contains_profanity(word)
     })
 
     file_path = data_folder / f"words_{length}.txt"
