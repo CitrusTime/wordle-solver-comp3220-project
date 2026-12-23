@@ -1,4 +1,4 @@
-#agents/entropy-agent.py
+#agents/entropy_agent.py
 #Name: Alonzo Brown, ID#: 620173600
 
 from collections import Counter, defaultdict
@@ -57,6 +57,27 @@ def calculate_weighted_entropy(
 def encode(words: list[str]) -> np.ndarray:
     """Words -> (n_words, length) array of letter codes."""
     return np.array([[ord(ch) for ch in w] for w in words], dtype=np.int16)
+
+
+def pattern_codes(guess: np.ndarray, secrets: np.ndarray) -> np.ndarray:
+    """Feedback of one guess against every secret, each pattern as a base-3 number."""
+    green = secrets == guess
+    codes = np.zeros(len(secrets), dtype=np.int64)
+    for i, letter in enumerate(guess):
+        available = ((secrets == letter) & ~green).sum(axis=1)
+        used = np.zeros(len(secrets), dtype=np.int64)
+        for j in range(i):
+            if guess[j] == letter:
+                used += ~green[:, j]
+        yellow = ~green[:, i] & (available > used)
+        codes = codes * 3 + 2 * green[:, i] + yellow
+    return codes
+
+
+def entropy_of(codes: np.ndarray, probs: np.ndarray) -> float:
+    p = np.bincount(codes, weights=probs)
+    p = p[p > 0]
+    return float(-(p * np.log2(p)).sum())
 
 
 def fast_entropy(guess: np.ndarray, secrets: np.ndarray, probs: np.ndarray) -> float:
@@ -132,6 +153,7 @@ def compute_ngram_priors(
     
 class EntropyAgent(WordleAgent):
     _openers: dict = {}  # first guess per word list, shared by all instances
+    _tables: dict = {}   # pattern table per word list, shared by all instances
     def __init__(
         self,
         valid_words: set[str],
@@ -141,7 +163,11 @@ class EntropyAgent(WordleAgent):
     ):
         super().__init__(valid_words, answers, length)
         self.word_list = sorted(valid_words)  # fixed order: repeatable ties
-        self.codes = encode(self.word_list)
+        self.index = {w: i for i, w in enumerate(self.word_list)}
+        words_key = tuple(self.word_list)
+        if words_key not in self._tables:
+            self._tables[words_key] = build_pattern_table(encode(self.word_list))
+        self.table = self._tables[words_key]
         self.key = (tuple(self.word_list), tuple(sorted(answers)), steepness, percentile)
         self.priors = compute_ngram_priors(self.word_list, steepness=steepness, percentile=percentile)
 
@@ -171,13 +197,14 @@ class EntropyAgent(WordleAgent):
         best_guess = next(iter(candidates)) # Default to next candidate if no better guess is found
         min_expected_guesses = float('inf') 
 
-        secrets = encode(list(candidate_probs))
+        columns = [self.index[w] for w in candidate_probs]
+        patterns = self.table[:, columns]
         probs = np.array(list(candidate_probs.values()))
         candidate_set = set(candidates)
 
         # Every valid word is scored, including ones already ruled out
-        for guess, code in zip(self.word_list, self.codes):
-            h = fast_entropy(code, secrets, probs) # expected entropy for the guess
+        for guess, row in zip(self.word_list, patterns):
+            h = entropy_of(row, probs) # expected entropy for the guess
             p_win = candidate_probs.get(guess, 0.0)
             remaining_uncertainty = max(0.0, current_uncertainty - h)
             expected_extra_guesses = 1.0 + (remaining_uncertainty * 0.35)
