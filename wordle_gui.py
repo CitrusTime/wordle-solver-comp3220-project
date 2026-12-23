@@ -1,3 +1,4 @@
+#wordle_gui.py
 """
 Wordle Solver desktop GUI built with pywebview (HTML/CSS/JS frontend + Python backend).
 
