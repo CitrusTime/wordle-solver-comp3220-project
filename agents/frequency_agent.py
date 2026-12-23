@@ -13,7 +13,7 @@ def get_letter_frequency(words):
                 frequency_of_letter[letter]= 1
     return frequency_of_letter
 
-def Word_heuristic_score(words):
+def word_heuristic_score(words):
     frequency_of_letter = get_letter_frequency(words)
     word_scores = {}
     for word in words:#assigns each word a heurestic score, which is calculated by summing the frequency of its unique letters
@@ -27,11 +27,11 @@ def Word_heuristic_score(words):
 def select_word(words):#chooses word based on how frequent its letters are
     if not words:
         raise ValueError("No candidates remaining")
-    Word_scores = Word_heuristic_score(words)
+    Word_scores = word_heuristic_score(words)
     return max(Word_scores, key=Word_scores.get)
 
 
-class Frequency_Agent(WordleAgent):#class initialisation
+class FrequencyAgent(WordleAgent):#class initialisation
     def choose_guess(self, candidates, history):
         return select_word(candidates)
 

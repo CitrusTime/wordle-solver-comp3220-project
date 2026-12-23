@@ -3,7 +3,7 @@ Wordle Solver desktop GUI built with pywebview (HTML/CSS/JS frontend + Python ba
 
 Reuses the existing solver agents unchanged:
     agents/random_agent.py      -> RandomAgent
-    agents/Frequency_Wordle_agent.py -> Frequency_Agent
+    agents/Frequency_Wordle_agent.py -> FrequencyAgent
     agents/entropy_agent.py     -> EntropyAgent
     agent_template.py           -> WordleAgent, get_feedback, filter_candidates
     word_loader.py              -> load_words
@@ -32,7 +32,7 @@ import webview  # noqa: E402
 from word_loader import load_words  # noqa: E402
 from agent_template import WordleAgent, get_feedback, filter_candidates  # noqa: E402
 from agents.random_agent import RandomAgent  # noqa: E402
-from agents.Frequency_Wordle_agent import Frequency_Agent  # noqa: E402
+from agents.frequency_agent import FrequencyAgent  # noqa: E402
 from agents.entropy_agent import EntropyAgent  # noqa: E402
 
 
@@ -86,7 +86,7 @@ class SuggestionResponse(TypedDict):
 
 AGENT_CLASSES: dict[AgentName, type[WordleAgent]] = {
     'random': RandomAgent,
-    'frequency': Frequency_Agent,
+    'frequency': FrequencyAgent,
     'entropy': EntropyAgent,
 }
 
