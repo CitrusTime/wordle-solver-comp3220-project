@@ -31,7 +31,7 @@ def select_word(words):#chooses word based on how frequent its letters are
     if not words:
         raise ValueError("No candidates remaining")
     word_scores = word_heuristic_score(words)
-    return max(sorted(Word_scores), key=word_scores.get)
+    return max(sorted(word_scores), key=word_scores.get)
 
 
 class FrequencyAgent(WordleAgent):#class initialisation
